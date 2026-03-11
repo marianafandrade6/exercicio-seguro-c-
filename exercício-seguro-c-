@@ -1,0 +1,102 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int tipoVeiculo, tipoSeguro, idade, eixos;
+    float valorBase = 0, adicionalCat = 0;
+    float adicionalIdade = 0;
+    float cobertura = 0;
+    float total = 0;
+
+    printf("---SISTEMA DE CALCULO DE SEGURO---\N");
+    //1. Escolha do Veiculo
+    do{
+        printf("Selecione o tipo do veiculo:\n");
+        printf("1. Passeio \n2. Carga pesada\n3. Caminhonete\n4. Motocicleta (<1000cc)\n5. Motocicleta (1000cc+)\n");
+        printf("Opcao: ");
+        if(scanf("%d",&tipoVeiculo)!=1);{
+            while(getchar()!= '\n'); //limpar o erro
+    }
+    if(tipoVeiculo < 1 || tipoVeiculo > 5)
+    {
+        printf("[ERRO] Opcao invalida! Tente novamente. \n");
+    }
+
+    }while(tipoVeiculo < 1 || tipoVeiculo > 5);
+
+    //Definir valor base e adicional categoria
+    if(tipoVeiculo >=4) {
+            valorBase = 1200.00; //motos
+            if(tipoVeiculo ==4) adicionalCat = valorBase * 0.80;//
+            else adicionalCat = valorBase * 0.90;//90%
+
+        }else{
+            valorBase = 1000.00; //Demais
+            if (tipoVeiculo == 1) adicionalCat = valorBase * 0.10; //10%
+            else if (tipoVeiculo ==2) adicionalCat = valorBase *0.20; //20%
+            else adicionalCat = valorBase * 0.33; //33%
+            }
+printf("Digite a idade do condutor: ");
+scanf("%d", &idade);
+
+if(idade < 25)
+    adicionalIdade = valorBase * 0.15;
+else if(idade <= 29)
+    adicionalIdade = valorBase * 0.10;
+else
+    adicionalIdade = valorBase * 0.05;
+
+if(tipoVeiculo == 2 || tipoVeiculo == 3) {
+    printf("Digite o numero de eixos: ");
+    scanf("%d", &eixos);
+}
+
+printf("Escolha um tipo de seguro:\n");
+printf("1 - Seguro Basico\n");
+printf("2 - Seguro Parcial\n");
+printf("3 - Seguro Completo\n");
+scanf("%d", &tipoSeguro);
+
+if(tipoSeguro) {
+    // Seguro Basico
+        if(tipoVeiculo == 1)
+            cobertura = 2;
+        else if(tipoVeiculo == 2 || tipoVeiculo == 3)
+            cobertura = valorBase * 0.03 * eixos;
+        else if(tipoVeiculo == 4)
+            cobertura = -5;
+        else if(tipoVeiculo == 5)
+            cobertura = 10;
+
+    // Seguro Parcial
+        if(tipoVeiculo == 1)
+            cobertura = 2;
+        else if(tipoVeiculo == 2 || tipoVeiculo == 3)
+            cobertura = valorBase * 0.05 * eixos;
+        else if(tipoVeiculo == 4)
+            cobertura = 15;
+        else if(tipoVeiculo == 5)
+            cobertura = 20;
+
+     // Seguro Completo
+        if(tipoVeiculo == 1)
+            cobertura = 10;
+        else if(tipoVeiculo == 2 || tipoVeiculo == 3)
+            cobertura = valorBase * 0.10 * eixos;
+        else if(tipoVeiculo == 4)
+            cobertura = 80;
+        else if(tipoVeiculo == 5)
+            cobertura = 100;
+
+}
+
+ total = valorBase + adicionalCat + adicionalIdade + cobertura;
+
+printf("\nResumo do seguro:\n");
+printf("Valor Base: %.2f\n", valorBase);
+printf("Adicional Cat: %.2f\n", adicionalCat);
+printf("Adicional Idade: %.2f\n", adicionalIdade);
+printf("Cobertura: %.2f\n", cobertura);
+printf("Valor Total: %.2f\n", total);
+}
